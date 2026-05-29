@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doctor</title>
+</head>
+<style>
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%); /* Soft Blue Gradient */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+/* The Main Card Box */
+.box {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    width: 380px;
+    border-top: 6px solid #1a73e8; /* Trustworthy Blue Accent */
+}
+
+h2 {
+    text-align: center;
+    color: #1a202c;
+    margin-bottom: 25px;
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+/* Label styling */
+label {
+    display: block;
+    font-weight: 600;
+    color: #4a5568;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+/* Input Fields */
+input[type="text"] {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 1rem;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+    background-color: #f8fafc;
+}
+
+/* Focus effect - Blue Glow */
+input[type="text"]:focus {
+    outline: none;
+    border-color: #1a73e8;
+    background-color: #fff;
+    box-shadow: 0 0 0 4px rgba(26, 115, 232, 0.1);
+}
+
+/* Submit Button */
+button[type="submit"] {
+    width: 100%;
+    background: linear-gradient(to right, #1a73e8, #0d47a1);
+    color: white;
+    border: none;
+    padding: 14px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+button[type="submit"]:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 15px rgba(13, 71, 161, 0.3);
+    filter: brightness(1.1);
+}
+
+/* Success/Message Text */
+h3 {
+    text-align: center;
+    font-size: 0.95rem;
+    color: #2b6cb0;
+    margin-top: 15px;
+    font-weight: 500;
+}
+</style>
+<body>
+<div class="box">
+    <h2>Doctor info</h2>
+    <form method="POST">
+        {% csrf_token %}
+        
+
+        <label>Doctor Name</label>
+        <input type="text" name="dname" placeholder="Enter Name">
+
+        <label>Salary</label>
+        <input type="text" name="sal" placeholder="Enter Salary">
+
+        <button type="submit">Submit</button>
+    </form>
+    <h3>{{msg}}</h3>
+</div>
+</body>
+</html>

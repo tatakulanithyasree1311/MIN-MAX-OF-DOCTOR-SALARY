@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+    <title></title>
+    <body>
+    <form action="" method="post">
+        {%csrf_token %}
+        <h1>MAMA VLOG'S</h1>
+        <label for="">
+            Value1:
+            <input type="text" name="t1">
+        </label><br><br>
+        <label for="">
+            Value2:
+            <input type="text" name="t2"> 
+        </label><br><br>
+        <input type="submit" value="add">
+        <p>{{msg}}</p>
+    </form>
+    </body>
+
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+    <title><title></title>
+    <style>
+        /* Styling the body to center the form */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #ed4954;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+/* Designing the form container */
+form {
+    background: #e69898;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    text-align: center;
+    max-width: 400px;
+    width: 100%;
+}
+
+/* Heading style */
+h1 {
+    color: #333;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+/* The confirmation text */
+p {
+    color: #666;
+    font-size: 1.1rem;
+    line-height: 1.5;
+}
+
+/* Highlighting the employee name */
+p b, p strong {
+    color: #e74c3c;
+}
+
+/* The Submit/Delete Button */
+input[type="submit"] {
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    text-transform: uppercase;
+}
+
+/* Hover effect for the button */
+input[type="submit"]:hover {
+    background-color: #c0392b;
+    transform: translateY(-2px);
+}
+
+/* Active/Click effect */
+input[type="submit"]:active {
+    transform: translateY(0);
+}
+    </style>
+    <body>
+        <form action="" method="POST">
+            {%csrf_token%}
+        <h1>EMPLOYEE RECORD DELETE</h1><br>
+        <label for="">
+            <p> please conform to delete {{employee.ename}}</p>
+        </label><br><br>
+        <input type="submit" value="delete">
+        </form>
+    </body>    
+</html>

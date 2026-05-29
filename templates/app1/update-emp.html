@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update employee</title>
+</head>
+<style>
+    /* General page styling */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+/* The container box */
+.box {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    width: 350px;
+}
+
+h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+}
+
+/* Label styling */
+label {
+    font-weight: 600;
+    color: #555;
+    font-size: 0.9rem;
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* Input fields */
+input[type="text"],
+input[type="number"] {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-sizing: border-box; /* Ensures padding doesn't affect width */
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+input:focus {
+    outline: none;
+    border-color: #764ba2;
+    box-shadow: 0 0 5px rgba(118, 75, 162, 0.2);
+}
+
+/* The Update Button */
+button[type="submit"] {
+    width: 100%;
+    background: #764ba2;
+    color: white;
+    border: none;
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+button[type="submit"]:hover {
+    background: #5a3a7e;
+}
+</style>
+<body>
+<div class="box">
+    <h2>UPDATE EMPLOYEE DETAILS</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Employee Name</label>
+        <input type="text" name="ename" value="{{ employee.ename }}"><br>
+
+        <label>Employee Salary</label>
+        <input type="number" name="sal" value="{{ employee.sal }}"><br>
+        <button type="submit">UPADTE</button>
+    </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+    <title></title>
+    <STYLE>
+        body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f4f7f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+/* The Warning Box */
+form {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    max-width: 400px;
+    width: 100%;
+    border-top: 5px solid #e53e3e; /* Red accent for warning */
+}
+
+/* Title Styling */
+h1 {
+    color: #1a508b; /* Doctor theme blue */
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+/* Confirmation Message */
+p {
+    color: #4a5568;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* Highlighting the Doctor Name */
+p strong, b {
+    color: #e53e3e;
+    font-weight: 700;
+}
+
+/* The Delete Button */
+input[type="submit"] {
+    background-color: #e53e3e; /* Danger Red */
+    color: white;
+    border: none;
+    padding: 12px 35px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+input[type="submit"]:hover {
+    background-color: #c53030;
+    box-shadow: 0 5px 15px rgba(229, 62, 62, 0.3);
+    transform: translateY(-2px);
+}
+
+input[type="submit"]:active {
+    transform: translateY(0);
+}
+    </STYLE>
+    <body>
+        <form action="" method="POST">
+            {%csrf_token%}
+        <h1>CONFORMATION OF DELEATING OF DOCTOR RECORD</h1>
+        <label for="">
+            <p> please conform to delete {{doctors.dname}}</p>
+        </label><br><br>
+        <input type="submit" value="delete">
+        </form>
+    </body>    
+</html>

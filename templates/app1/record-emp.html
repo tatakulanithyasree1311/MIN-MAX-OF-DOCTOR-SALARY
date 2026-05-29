@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Record</title>
+</head>
+<style>
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #e8cae0; /* Light grey background to make colors pop */
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #4b0082; /* Deep Indigo */
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+table {
+    width: auto;
+    min-width: 550px;
+    margin: 0 auto;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15); /* Stronger shadow */
+    border: none;
+}
+
+/* Header with a bright gradient */
+th {
+    background: linear-gradient(45deg, #6a11cb, #2575fc); /* Purple to Blue gradient */
+    color: white;
+    padding: 12px 20px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Table Body */
+td {
+    padding: 10px 20px;
+    border-bottom: 1px solid #eee;
+    font-weight: 500;
+    color: #333;
+}
+
+/* Fun Row Colors */
+tr:nth-child(odd) {
+    background-color: #ffffff;
+}
+tr:nth-child(even) {
+    background-color: #f8f0ff; /* Light purple tint for rows */
+}
+
+tr:hover {
+    background-color: #fff9c4; /* Soft yellow highlight on hover */
+    transition: 0.2s;
+}
+
+/* Action Buttons with solid background colors */
+a {
+    text-decoration: none;
+    font-weight: bold;
+    padding: 6px 12px;
+    border-radius: 20px; /* Rounded pill shape */
+    font-size: 0.75rem;
+    display: inline-block;
+    transition: transform 0.2s;
+}
+
+/* Update Button - Green/Teal */
+a[href*="employeeurl"] {
+    background-color: #27ae60;
+    color: white;
+    margin-right: 5px;
+}
+
+/* Delete Button - Bright Red */
+a[href*="delete"] {
+    background-color: #e74c3c;
+    color: white;
+}
+
+a:hover {
+    transform: scale(1.1); /* Slight zoom on hover */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+</style>
+<body>
+
+<h1>EMPLOYEE DATA</h1>
+
+<table border="10">
+    <tr>
+        <th>Name</th>
+        <th>Salary</th>
+        <th>Action</th>
+    </tr>
+
+    {% for e in employee %}
+    <tr>
+        <td>{{ e.ename }}</td>
+        <td>{{ e.sal }}</td>
+        <td>
+            <a href="{% url 'employeeurl' e.ename %}">Update</a> |
+            <a href="{%url 'deleteemployeeurl' e.ename %}">Delete</a>      
+        </td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+</body>
+</html>

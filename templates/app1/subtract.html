@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>page-2</title>
+
+    <style>
+        body {
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+            font-family: Arial, sans-serif;
+        }
+
+        .box {
+            background: white;
+            width: 320px;
+            margin: 100px auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 85%;
+            padding: 10px;
+            margin: 8px 0 15px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #4facfe;
+        }
+
+        button {
+            width: 90%;
+            padding: 10px;
+            background: #4facfe;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #007bff;
+            transform: scale(1.05);
+        }
+
+        h3 {
+            color: green;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Sub Two Numbers</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        
+        <label>Number 1</label>
+        <input type="text" name="t1" placeholder="Enter number 1">
+
+        <label>Number 2</label>
+        <input type="text" name="t2" placeholder="Enter number 2">
+
+        <button type="submit">sub</button>
+    </form>
+
+    <h3>{{ msg }}</h3>
+</div>
+
+</body>
+</html>

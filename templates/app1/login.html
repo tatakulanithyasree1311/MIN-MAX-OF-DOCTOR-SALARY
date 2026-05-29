@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<style>
+        /* Deep Dark Theme */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: #0f172a; /* Midnight Blue/Dark Navy */
+            color: #f8fafc;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Sleek, Flat Container */
+        form {
+            background-color: #1e293b;
+            padding: 48px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 360px;
+            border: 1px solid #334155;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            font-size: 1.25rem;
+            text-align: center;
+            margin-bottom: 32px;
+            color: #38bdf8; /* Sky Blue accent */
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 800;
+        }
+
+        /* Clean Label Layout */
+        label {
+            display: block;
+            font-size: 0.85rem;
+            color: #94a3b8;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        /* High-Contrast Inputs */
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 14px 16px;
+            background-color: #0f172a;
+            border: 2px solid #334155;
+            border-radius: 12px;
+            color: white;
+            font-size: 1rem;
+            box-sizing: border-box;
+            transition: all 0.2s ease;
+            margin-bottom: 24px;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            outline: none;
+            border-color: #38bdf8;
+            background-color: #1e293b;
+        }
+
+        /* The "Action" Button */
+        input[type="submit"] {
+            width: 100%;
+            padding: 14px;
+            background-color: #38bdf8;
+            color: #0f172a;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.1s active, background 0.2s;
+            margin-top: 8px;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #7dd3fc;
+            transform: translateY(-1px);
+        }
+
+        input[type="submit"]:active {
+            transform: translateY(0);
+        }
+    </style>
+    <body>
+        <form action="" method="POST">
+            <h1>USER LOGIN </h1>
+            {%csrf_token%}
+         <label for="">
+            User_name:
+            <input type="text" name="uname">
+         </label><br><br>
+         <label for="">
+            password:
+            <input type="password" name="pwd">
+         </label><br><br>
+         <input type="submit" value="login">
+         </form>  
+        </body>
+</html>

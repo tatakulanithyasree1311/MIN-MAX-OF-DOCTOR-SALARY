@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+    <title></title>
+    <style>
+        /* General Reset */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5; /* Light grey/blue background common in social apps */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh; /* Centered vertically on screen */
+        }
+
+        /* Title Styling */
+        .titles h1 {
+            color: #1877f2; /* Classic "Social" Blue */
+            font-size: 3rem;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        /* Navigation Styling */
+        .nav-links {
+            display: flex;
+            gap: 20px; /* Modern spacing instead of &nbsp; */
+        }
+
+        a {
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        /* Primary Button (Login) */
+        a[href*="login"] {
+            background-color: #1877f2;
+            color: white;
+        }
+
+        a[href*="login"]:hover {
+            background-color: #166fe5;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Secondary Button (Signup) */
+        a[href*="signup"] {
+            background-color: #42b72a; /* Green for signup */
+            color: white;
+        }
+
+        a[href*="signup"]:hover {
+            background-color: #36a420;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+    <body>
+        <div class="titles">
+            <h1>MIN & MAX OF DOCTOR SALARY</h1>
+        </div>
+        <a href="{%url 'loginurl'%}">user</a>&nbsp;&nbsp;&nbsp;&nbsp;
+        <a href="{%url 'signupurl'%}">signup</a>
+    </body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Doctor</title>
+</head>
+<STYLE>
+    /* Page background setup */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f4f8; /* Soft clinical grey-blue */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+/* The Main Container Box */
+.box {
+    background: #ffffff;
+    padding: 35px 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* Soft professional shadow */
+    width: 360px;
+    border-left: 6px solid #1a73e8; /* Left-side blue accent */
+}
+
+h2 {
+    color: #1a202c;
+    margin-bottom: 25px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 0.5px;
+}
+
+/* Form Layout */
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Label Styling */
+label {
+    font-weight: 600;
+    color: #4a5568;
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Input Fields */
+input[type="text"],
+input[type="number"] {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 1rem;
+    box-sizing: border-box; /* Padding logic fix */
+    background-color: #fcfdfe;
+    transition: all 0.3s ease;
+}
+
+/* Focus State */
+input:focus {
+    outline: none;
+    border-color: #1a73e8;
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.1);
+}
+
+/* Update Button */
+button[type="submit"] {
+    background-color: #1a73e8;
+    color: white;
+    border: none;
+    padding: 14px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.1s ease;
+    margin-top: 10px;
+}
+
+button[type="submit"]:hover {
+    background-color: #1557b0;
+    box-shadow: 0 4px 12px rgba(26, 115, 232, 0.2);
+}
+
+button[type="submit"]:active {
+    transform: scale(0.98);
+}
+</STYLE>
+<body>
+<div class="box">
+    <h2>UPDATE DOCTOR DETAILS</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Doctor Name</label><br>
+        <input type="text" name="dname" value="{{ doctor.dname }}"><br>
+
+        <label>Doctor Salary</label><br>
+        <input type="number" name="sal" value="{{ doctor.sal }}"><br>
+        <button type="submit">Update</button>
+    </form>
+</div>
+
+</body>
+</html>
